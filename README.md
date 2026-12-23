@@ -1,10 +1,10 @@
 # Hi, I'm Babak
 
 I'm an AI Solutions Architect and Senior Software Engineer with 20+ years of
-end-to-end software delivery. I design and build AI features for business
-software: assistants, copilots and question answering over company documents.
-Most of my work is in .NET and Azure. I also work in TypeScript, React, Python
-and AWS.
+end-to-end software delivery. I design and build AI agents, copilots and
+question answering over company documents, with checks in code around the model.
+Most of my client work is in .NET and Azure. I also build in Python, TypeScript,
+React and AWS.
 
 ## How I build AI features
 
@@ -16,6 +16,8 @@ and AWS.
   them, and retrieved text is treated as untrusted data.
 - **Actions are governed.** Tools are typed and limited, changes are audited,
   and a person approves anything that changes business data.
+- **Coding agents work behind gates.** An agent writes the code, checks in code
+  look at scope, risk and price changes, and a person decides the merge.
 - **Status is stated honestly.** I describe a feature at the level it was
   actually validated: live, demo, or tested locally.
 
@@ -23,10 +25,10 @@ and AWS.
 
 | Repository | What it shows |
 |---|---|
-| [policypilot](https://github.com/Babak73314/policypilot) | Working Python and TypeScript code with 230 tests: an AI copilot for a fictional multi-carrier insurance agency. LangGraph agents on Claude with FastAPI, React and PostgreSQL (pgvector), where code computes every price, policy answers cite the wording and a licensed agent approves every application. Includes an MCP server, n8n workflows, a WhatsApp channel with a local simulator, and a 40-scenario eval suite that also ran against Claude through the live API. Runs locally with Docker and no API key. |
-| [grounded-hotel-concierge](https://github.com/Babak73314/grounded-hotel-concierge) | Working .NET code with 422 tests: a hotel concierge where code computes every price and model text passes a deterministic gate. A slice of my own platform. |
-| [grounded-help-center](https://github.com/Babak73314/grounded-help-center) | Working TypeScript code with tests: a bilingual Next.js help center whose assistant answers only from its own articles, with hybrid retrieval in PostgreSQL (pgvector), a code-level answer check and an AWS CDK stack. Runs locally with no cloud account. |
-| [ai-platform-architecture](https://github.com/Babak73314/ai-platform-architecture) | No code. The architecture of my own enterprise AI platform: layers, dependency rules, AI orchestration, security and delivery status. |
+| [policypilot](https://github.com/Babak73314/policypilot) | **AI agents in Python and TypeScript.** An insurance copilot for a fictional agency: LangGraph agents on Claude, cited policy answers, prices computed by code and human approval. Includes an MCP server, n8n workflows, 240+ tests and a 40-scenario eval suite that also ran against Claude through the live API. **New: an [agent factory](https://github.com/Babak73314/policypilot/tree/main/factory)** with four Claude Code subagents (spec writer, builder, verifier, approver) and gates that catch a silent price change even when the unit tests pass. The gates are tested; the first full agent run is next. Runs locally with Docker and no API key. |
+| [grounded-hotel-concierge](https://github.com/Babak73314/grounded-hotel-concierge) | **AI guardrails in .NET.** A hotel concierge where code computes every price and model text must pass a deterministic gate. 422 tests, no cloud account needed. The drafts are scripted; no model is connected. A slice of my own platform. |
+| [grounded-help-center](https://github.com/Babak73314/grounded-help-center) | **RAG in TypeScript.** A bilingual Next.js help center whose assistant answers only from its own articles: hybrid retrieval in PostgreSQL (pgvector), a code-level answer check and an AWS CDK stack. Runs locally with no cloud account. |
+| [ai-platform-architecture](https://github.com/Babak73314/ai-platform-architecture) | **Architecture, no code.** The design of my own enterprise AI platform: layers, dependency rules, AI orchestration, security and delivery status. |
 
 Most of my other work is private. Client code belongs to the client, and my own
 platform is a commercial product.
@@ -65,11 +67,10 @@ and Azure SQL, with PDF-based form generation and audit history.
 
 **Bilingual web platform with a grounded Q&A assistant on AWS.** I built a
 React, Next.js and TypeScript site whose assistant answers only from published
-content: hybrid retrieval in Aurora PostgreSQL with pgvector, Claude on Amazon
-Bedrock, a code-level check on every answer, and infrastructure defined in AWS
-CDK. The Bedrock path is implemented and tested with stand-ins; it has not yet
-run against a live model. A public sample of the same architecture is in
-grounded-help-center.
+content: hybrid retrieval in Aurora PostgreSQL with pgvector, Titan embeddings
+on Amazon Bedrock, Claude through the Anthropic API, a code-level check on every
+answer, and infrastructure defined in AWS CDK. The site is live. A public sample
+of the same architecture is in grounded-help-center.
 
 **Earlier work.** A sales and test-drive system for an automotive brand in
 Türkiye (Azure, .NET, Blazor) that went into production use, insurance CRM and
@@ -84,6 +85,8 @@ sales.
   Google Gemini, Microsoft Agent Framework, LangChain and LangGraph, MCP
   servers, RAG with hybrid search, structured output, tool calling, live voice
   over WebRTC
+- **Agent engineering:** Claude Code, Codex, MCP servers, LangGraph, n8n, evals
+  in CI, human approval, guardrails in code
 - **Azure:** Functions, App Service, Service Bus, Azure SQL, AI Search, Document
   Intelligence, Key Vault, Application Insights
 - **AWS:** CDK, Lambda, Aurora PostgreSQL, Amazon Bedrock, S3, CloudFront
@@ -94,9 +97,9 @@ sales.
 
 ## How I work
 
-I code hands-on and use AI coding tools for implementation support, automated
-tests and independent review. I set the scope and the acceptance criteria,
-review every change, and remain responsible for the architecture, the code
-quality and every decision.
+I code hands-on and work with Claude Code and Codex. I set the architecture, the
+scope and the acceptance criteria. Claude Code does much of the implementation,
+Codex reviews it in a separate session, and I make the final decision and stay
+responsible for the result.
 
 I work remotely and am available for full-time, contract or project work.
